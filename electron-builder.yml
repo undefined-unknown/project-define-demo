@@ -1,0 +1,64 @@
+appId: com.electron.app
+productName: project-define-demo
+directories:
+  buildResources: build
+files:
+  - '!**/.vscode/*'
+  - '!src/*'
+  - '!electron.vite.config.{js,ts,mjs,cjs}'
+  - '!{.eslintcache,eslint.config.mjs,.prettierignore,.prettierrc.yaml,dev-app-update.yml,CHANGELOG.md,README.md}'
+  - '!{.env,.env.*,.npmrc,pnpm-lock.yaml}'
+  - '!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}'
+asarUnpack:
+  - resources/**
+fileAssociations:
+  - ext: clawlab
+    name: ClawLab Project
+    description: ClawLab 工程文件
+    icon: build/icons/icon.icns
+    role: Editor
+    isPackage: false
+    mimeType: application/x-clawlab
+# 通用图标
+icon: build/icons/icon.png # 256x256 PNG
+win:
+  executableName: project-define-demo
+  icon: build/icons/icon.ico # 必须是 .ico
+nsis:
+  artifactName: ${name}-${version}-setup.${ext}
+  shortcutName: ${productName}
+  uninstallDisplayName: ${productName}
+  createDesktopShortcut: always
+mac:
+  entitlementsInherit: build/entitlements.mac.plist
+  extendInfo:
+    - NSCameraUsageDescription: Application requests access to the device's camera.
+    - NSMicrophoneUsageDescription: Application requests access to the device's microphone.
+    - NSDocumentsFolderUsageDescription: Application requests access to the user's Documents folder.
+    - NSDownloadsFolderUsageDescription: Application requests access to the user's Downloads folder.
+    - CFBundleDocumentTypes:
+        - CFBundleTypeName: ClawLab Project
+          CFBundleTypeRole: Editor
+          CFBundleTypeIconFile: icon.icns
+          CFBundleTypeExtensions: [clawlab]
+          CFBundleTypeDescription: ClawLab 工程文件
+          LSHandlerRank: Owner
+  notarize: false
+  icon: build/icons/icon.icns # 必须是 .icns
+dmg:
+  artifactName: ${name}-${version}.${ext}
+linux:
+  target:
+    - AppImage
+    - snap
+    - deb
+  maintainer: electronjs.org
+  category: Utility
+appImage:
+  artifactName: ${name}-${version}.${ext}
+npmRebuild: false
+publish:
+  provider: generic
+  url: https://example.com/auto-updates
+electronDownload:
+  mirror: https://npmmirror.com/mirrors/electron/
